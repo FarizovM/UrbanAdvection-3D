@@ -80,7 +80,7 @@ docker run --rm -e PGPASSWORD=secretpassword -e DEBIAN_FRONTEND=noninteractive -
 
 2. Імпорт рельєфу (Digital Elevation Model - DEM):
 ```bash
-docker run --rm -e PGPASSWORD=secretpassword -e DEBIAN_FRONTEND=noninteractive -v "${PWD}:/data" ubuntu bash -c "apt-get update && apt-get install -y postgis postgresql-client && raster2pgsql -I -C -s 4326 /data/kyiv_dem.tif public.kyiv_elevation | psql -U admin -d geo_plume_db -h host.docker.internal -p 5434"
+docker run --rm -e PGPASSWORD=secretpassword -e DEBIAN_FRONTEND=noninteractive -v "${PWD}:/data" ubuntu bash -c "apt-get update && apt-get install -y postgis postgresql-client && raster2pgsql -d -I -C -s 4326 /data/kyiv_dem.tif public.kyiv_elevation | psql -U admin -d geo_plume_db -h host.docker.internal -p 5434"
 ```
 
 ### Крок 4.5: Генерація будівель та каньйонів
